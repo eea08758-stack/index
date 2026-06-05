@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحمد ❤️ سها</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c0392b;
+    --deep-rose: #8b1a1a;
+    --blush: #f7cac9;
+    --cream: #fff8f0;
+    --gold: #c9a84c;
+    --dark: #1a0a0a;
+    --muted: #7a4a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0305;
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ===== STARS BACKGROUND ===== */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== FLOATING PETALS ===== */
+  .petal {
+    position: fixed;
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(ellipse, #e8607080, #c0392b40);
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 0.5s forwards;
+  }
+
+  .header .names {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px #c9a84c80, 0 0 60px #c9a84c30;
+    letter-spacing: 4px;
+    line-height: 1.2;
+  }
+
+  .header .heart-divider {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    display: inline-block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px #c0392b);
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.2); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    56% { transform: scale(1); }
+  }
+
+  /* ===== LETTER CARD ===== */
+  .letter-card {
+    max-width: 750px;
+    width: 100%;
+    background: linear-gradient(145deg, rgba(30,5,10,0.95), rgba(50,10,15,0.9));
+    border: 1px solid #c9a84c40;
+    border-radius: 20px;
+    padding: 50px 45px;
+    box-shadow: 0 0 60px #c0392b20, 0 0 120px #8b1a1a10, inset 0 0 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 1s forwards;
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .letter-card::after {
+    content: '❝';
+    font-family: 'Amiri', serif;
+    position: absolute;
+    top: 15px; right: 30px;
+    font-size: 5rem;
+    color: #c9a84c20;
+    line-height: 1;
+  }
+
+  /* ===== SECTION: JEALOUSY ===== */
+  .jealousy-section {
+    background: linear-gradient(135deg, rgba(192,57,43,0.12), rgba(139,26,26,0.08));
+    border-right: 3px solid var(--rose);
+    border-radius: 0 12px 12px 0;
+    padding: 25px 25px 25px 20px;
+    margin-bottom: 35px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 1.5s forwards;
+  }
+
+  .section-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* ===== PROMISE SECTION ===== */
+  .promise-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 35px 0;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 2s forwards;
+  }
+
+  .promise-card {
+    background: rgba(201,168,76,0.07);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .promise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(201,168,76,0.15);
+  }
+
+  .promise-card .icon { font-size: 2rem; margin-bottom: 10px; }
+
+  /* ===== TYPOGRAPHY ===== */
+  h2 {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #c9a84c50;
+  }
+
+  p {
+    color: #e8d5d5;
+    font-size: 1.05rem;
+    line-height: 2;
+    font-weight: 300;
+  }
+
+  .highlight {
+    color: var(--blush);
+    font-weight: 700;
+    text-shadow: 0 0 10px #f7cac950;
+  }
+
+  .gold-text {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .promise-card p {
+    font-size: 0.9rem;
+    color: #d4b0b0;
+    line-height: 1.7;
+  }
+
+  .promise-card .icon-label {
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  /* ===== SIGNATURE ===== */
+  .signature {
+    text-align: center;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 2.5s forwards;
+  }
+
+  .signature .from {
+    font-family: 'Amiri', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.5rem;
+  }
+
+  .signature .forever {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ===== MUSIC PLAYER ===== */
+  .music-player {
+    max-width: 750px;
+    width: 100%;
+    margin-top: 40px;
+    background: linear-gradient(135deg, rgba(20,5,8,0.95), rgba(40,8,12,0.9));
+    border: 1px solid #c9a84c30;
+    border-radius: 16px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeUp 1.5s ease 3s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .music-player::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(192,57,43,0.1), transparent 60%);
+    pointer-events: none;
+  }
+
+  .music-disc {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    background: conic-gradient(#c0392b, #8b1a1a, #c9a84c, #c0392b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 20px #c0392b50;
+  }
+
+  .music-disc::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: #0d0305;
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .disc-spinning {
+    animation: spin 4s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .music-info { flex: 1; }
+
+  .song-title {
+    color: var(--blush);
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+
+  .song-artist {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .music-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .play-btn {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px #c0392b60;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: white;
+  }
+
+  .play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #c0392b90;
+  }
+
+  .waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 25px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    background: var(--rose);
+    border-radius: 2px;
+    opacity: 0.6;
+  }
+
+  .wave-bar.active {
+    animation: wave 0.8s ease-in-out infinite;
+  }
+
+  @keyframes wave {
+    0%, 100% { height: 4px; opacity: 0.4; }
+    50% { height: 20px; opacity: 1; }
+  }
+
+  .music-note {
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  /* ===== FLOATING HEARTS ===== */
+  .floating-heart {
+    position: fixed;
+    font-size: 1.5rem;
+    animation: floatUp 4s ease-in forwards;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-80vh) scale(0.3); opacity: 0; }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== DECORATIVE ===== */
+  .ornament {
+    text-align: center;
+    color: #c9a84c40;
+    font-size: 1.5rem;
+    margin: 20px 0;
+    letter-spacing: 10px;
+  }
+
+  /* ===== GLOW ORBS ===== */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.15;
+  }
+
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: #8b1a1a;
+    top: -100px; right: -100px;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: #c9a84c;
+    bottom: 100px; left: -80px;
+    animation: orbFloat 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 40px); }
+  }
+
+  /* ===== SPLASH SCREEN ===== */
+  @keyframes splashPulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  @keyframes btnGlow {
+    0%,100% { box-shadow: 0 0 20px #c0392b80; }
+    50% { box-shadow: 0 0 50px #c0392bcc; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .letter-card { padding: 30px 22px; }
+    .promise-section { grid-template-columns: 1fr; }
+    .music-player { flex-wrap: wrap; }
+    .header .names { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" style="
+  position:fixed; inset:0; z-index:9999;
+  background: radial-gradient(ellipse at center, #1a0408 0%, #0d0305 100%);
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  cursor:pointer;
+">
+  <div style="text-align:center; animation: splashPulse 2s ease-in-out infinite;">
+    <div style="font-size:5rem; margin-bottom:20px; filter:drop-shadow(0 0 30px #c0392b);">🌹</div>
+    <div style="font-family:'Amiri',serif; font-size:2.5rem; color:#c9a84c; text-shadow:0 0 30px #c9a84c80; margin-bottom:10px;">سها</div>
+    <div style="color:#e8d5d5; font-family:'Tajawal',sans-serif; font-size:1.1rem; margin-bottom:40px; opacity:0.8;">في رسالة من القلب...</div>
+    <div style="
+      background: linear-gradient(135deg, #c0392b, #8b1a1a);
+      color:white; font-family:'Tajawal',sans-serif;
+      font-size:1.1rem; padding:16px 45px;
+      border-radius:50px; border:none;
+      box-shadow: 0 0 30px #c0392b80;
+      letter-spacing:2px;
+      animation: btnGlow 1.5s ease-in-out infinite;
+    ">اضغطي هنا ❤️</div>
+  </div>
+</div>
+
+<!-- Background Effects -->
+<canvas id="stars-canvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- Petals -->
+<div id="petals-container"></div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="names">أحمد</div>
+    <div class="heart-divider">❤️</div>
+    <div class="names">سها</div>
+    <p style="color:#c9a84c80; font-size:0.9rem; margin-top:10px; letter-spacing:4px;">رسالة من القلب</p>
+  </div>
+
+  <!-- Letter Card -->
+  <div class="letter-card">
+    <h2>سها حبيبتي...</h2>
+
+    <p>
+      سُها... حبيبتي الغالية،<br><br>
+      أعرف إني أخطأت في حقك، وأعرف إن الكلام وحده مش كافي يعوّض اللي أوجعتك بيه.
+      بس قلبي ما قدرش يسكت، وضميري ما وداني أنام وانتِ زعلانة مني.<br><br>
+      أنتِ مش بس حبيبتي يا سُها... أنتِ <span class="highlight">السكينة</span> اللي بلاقيها في وسط الفوضى،
+      والنور اللي بيخلّي أيامي تحس بطعم تاني. لما بُعدنا، حسيت إن جزء مني راح معاكِ.<br><br>
+      أنا مش بدور على بر أمان... <span class="gold-text">أنا بدور عليكِ أنتِ يا سُها.</span>
+    </p>
+
+    <div class="ornament">✦ · · ✦ · · ✦</div>
+
+    <!-- Jealousy Section -->
+    <div class="jealousy-section">
+      <span class="section-icon">💔</span>
+      <h2 style="margin-bottom:15px;">عن الغيرة... وعن الشك</h2>
+      <p>
+        سها، لما بحس إني بغار منك، مش معناه إني بشك فيكِ —
+        معناه إني <span class="highlight">بخاف أخسركِ</span>.
+        الغيرة دي مش ضعف، هي دليل إن قلبي عارف كويس قد إيه إنتي تستاهلي.
+      </p>
+      <br>
+      <p>
+        لكن أنا غلطت لما خليت الخوف ده يتحول لكلام يأذيكِ.
+        إنتي ما استحقيتيش اتهام ولا نظرة شك ولا يوم واحد تحسي فيه إني مش واثق فيكِ —
+        لأنكِ <span class="gold-text">أمينة وصافية</span> زي ما أنا عارف من أول يوم.
+      </p>
+      <br>
+      <p style="font-family:'Amiri',serif; font-size:1.1rem; color:var(--blush);">
+        ❝ لما بشك، مش بشك فيكِ — بشك في نفسي إني أستاهلك. ❞
+      </p>
+    </div>
+
+    <!-- Promise: No more doubt -->
+    <h2>وعد مني لكِ</h2>
+    <div class="promise-section">
+      <div class="promise-card">
+        <div class="icon">🚫</div>
+        <span class="icon-label">مش هيتكرر</span>
+        <p>حوار الشك ده انتهى. بوعد ربنا ما هيجي يوم تحسي فيه إني مش واثق فيكِ.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">🛡️</div>
+        <span class="icon-label">هحميكِ</span>
+        <p>هكون الأمان اللي تستحقيه، مش مصدر قلق تاني.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">🗣️</div>
+        <span class="icon-label">هاتكلم</span>
+        <p>أي حاجة بضايقني هاقولهالك بصراحة بدل ما أبني أوهام في دماغي.</p>
+      </div>
+      <div class="promise-card">
+        <div class="icon">💛</div>
+        <span class="icon-label">هحبكِ صح</span>
+        <p>حب يشيل عنكِ مش يضيف عليكِ. حب يخليكِ تتنفسي بحرية.</p>
+      </div>
+    </div>
+
+    <div class="ornament">✦ · · ✦ · · ✦</div>
+
+    <!-- Main Apology -->
+    <p>
+      سها، أنا <span class="highlight">آسف</span> — آسف من كل قلبي.
+      مش بقولها عشان أخلص من الموقف،
+      بقولها عشان <span class="gold-text">إنتي تستاهلي اعتذار حقيقي</span>.
+    </p>
+    <br>
+    <p>
+      إنتي اللي خليتي الدنيا تبقى لها معنى بالنسبالي.
+      كل يوم من غيركِ بيفضل ناقص فيه أجمل حاجة.
+      مش بحاجه الفرصة التانية عشان أكمل —
+      <span class="highlight">بحاجه الفرصة التانية عشان أثبت لكِ مين أحمد الحقيقي.</span>
+    </p>
+    <br>
+    <p>
+      اللي بتحسي بيه جوا قلبك دلوقتي أنا عارفه صعب،
+      لكن عارف كمان إن في حاجة كبيرة بيننا
+      — وده اللي بيخليني أطق الاعتذار ده بكل شجاعة،
+      وأقولك: <span class="gold-text">أنا محتاجك في حياتي يا سها.</span>
+    </p>
+
+    <!-- Signature -->
+    <div class="signature">
+      <div class="ornament">· · · ❧ · · ·</div>
+      <div class="from">بكل حبي، أحمد</div>
+      <div class="forever">إلى الأبد</div>
+    </div>
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-player" id="musicPlayer">
+    <div class="music-disc" id="disc">
+      <div style="width:20px;height:20px;background:#0d0305;border-radius:50%;position:absolute;"></div>
+    </div>
+    <div class="music-info">
+      <div class="song-title">ReelAudio 🎵</div>
+      <div class="song-artist">أحمد ❤️ سها</div>
+      <div class="waveform" id="waveform">
+        <div class="wave-bar" style="height:4px; animation-delay:0s;"></div>
+        <div class="wave-bar" style="height:10px; animation-delay:0.1s;"></div>
+        <div class="wave-bar" style="height:6px; animation-delay:0.2s;"></div>
+        <div class="wave-bar" style="height:14px; animation-delay:0.3s;"></div>
+        <div class="wave-bar" style="height:8px; animation-delay:0.4s;"></div>
+        <div class="wave-bar" style="height:18px; animation-delay:0.5s;"></div>
+        <div class="wave-bar" style="height:10px; animation-delay:0.6s;"></div>
+        <div class="wave-bar" style="height:5px; animation-delay:0.7s;"></div>
+        <div class="wave-bar" style="height:12px; animation-delay:0.8s;"></div>
+        <div class="wave-bar" style="height:7px; animation-delay:0.9s;"></div>
+      </div>
+    </div>
+    <div class="music-controls">
+      <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+      <div class="music-note">اضغط للتشغيل</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Hidden Audio -->
+<audio id="bgMusic" loop>
+  <source src="ReelAudio-94871.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ===== STARS =====
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+for (let i = 0; i < 200; i++) {
+  stars.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5,
+    alpha: Math.random(),
+    speed: Math.random() * 0.5 + 0.1
+  });
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.alpha += (Math.random() - 0.5) * 0.05;
+    s.alpha = Math.max(0.1, Math.min(1, s.alpha));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 230, 210, ${s.alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+// ===== PETALS =====
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  petal.style.animationDelay = (Math.random() * 5) + 's';
+  petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+  petal.style.opacity = Math.random() * 0.6 + 0.2;
+  document.getElementById('petals-container').appendChild(petal);
+  setTimeout(() => petal.remove(), 14000);
+}
+setInterval(createPetal, 400);
+
+// ===== FLOATING HEARTS ON CLICK =====
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#splash')) return;
+  const emojis = ['❤️', '💕', '💖', '🌹', '✨'];
+  const heart = document.createElement('div');
+  heart.className = 'floating-heart';
+  heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  heart.style.left = e.clientX + 'px';
+  heart.style.top = e.clientY + 'px';
+  heart.style.animationDelay = '0s';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+});
+
+// ===== MUSIC =====
+let isPlaying = false;
+const waveBars = document.querySelectorAll('.wave-bar');
+const disc = document.getElementById('disc');
+const music = document.getElementById('bgMusic');
+music.volume = 0.7;
+
+function startMusic() {
+  music.play().then(() => {
+    isPlaying = true;
+    document.getElementById('playBtn').textContent = '⏸';
+    document.getElementById('playBtn').style.background = 'linear-gradient(135deg, #c9a84c, #a07830)';
+    document.querySelector('.music-note').textContent = 'جاري التشغيل...';
+    disc.classList.add('disc-spinning');
+    waveBars.forEach((bar, i) => {
+      bar.classList.add('active');
+      bar.style.animationDelay = (i * 0.1) + 's';
+    });
+  }).catch(() => {});
+}
+
+function toggleMusic() {
+  if (isPlaying) {
+    music.pause();
+    isPlaying = false;
+    document.getElementById('playBtn').textContent = '▶';
+    document.getElementById('playBtn').style.background = 'linear-gradient(135deg, #c0392b, #8b1a1a)';
+    document.querySelector('.music-note').textContent = 'اضغط للتشغيل';
+    disc.classList.remove('disc-spinning');
+    waveBars.forEach(bar => bar.classList.remove('active'));
+  } else {
+    startMusic();
+  }
+}
+
+// ===== SPLASH SCREEN =====
+const splash = document.getElementById('splash');
+
+splash.addEventListener('click', () => {
+  // تشغيل الموسيقى
+  music.play().then(() => {
+    isPlaying = true;
+    document.getElementById('playBtn').textContent = '⏸';
+    document.getElementById('playBtn').style.background = 'linear-gradient(135deg, #c9a84c, #a07830)';
+    document.querySelector('.music-note').textContent = 'جاري التشغيل...';
+    disc.classList.add('disc-spinning');
+    waveBars.forEach((bar, i) => {
+      bar.classList.add('active');
+      bar.style.animationDelay = (i * 0.1) + 's';
+    });
+  }).catch(() => {});
+
+  // إخفاء الـ splash
+  splash.style.transition = 'opacity 1s ease';
+  splash.style.opacity = '0';
+  setTimeout(() => splash.style.display = 'none', 1000);
+});
+
+// ===== WAVEFORM IDLE ANIMATION =====
+waveBars.forEach((bar, i) => {
+  const h = [5, 8, 12, 6, 10, 14, 7, 9, 11, 5];
+  bar.style.height = h[i] + 'px';
+});
+</script>
+</body>
+</html>
